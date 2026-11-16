@@ -53,17 +53,9 @@
   "Kepahiang",
   "Kota Bengkulu",
   "Lebong",
-  "Muko Muko",
+  "Mukomuko",
   "Rejang Lebong",
   "Seluma"
- ],
- "DKI Jakarta": [
-  "Administrasi Kepulauan Seribu",
-  "Kota Administrasi Jakarta Barat",
-  "Kota Administrasi Jakarta Pusat",
-  "Kota Administrasi Jakarta Selatan",
-  "Kota Administrasi Jakarta Timur",
-  "Kota Administrasi Jakarta Utara"
  ],
  "Daerah Istimewa Yogyakarta": [
   "Bantul",
@@ -72,13 +64,20 @@
   "Kulon Progo",
   "Sleman"
  ],
+ "Daerah Khusus Ibukota Jakarta": [
+  "Administrasi Kepulauan Seribu",
+  "Kota Administrasi Jakarta Barat",
+  "Kota Administrasi Jakarta Pusat",
+  "Kota Administrasi Jakarta Selatan",
+  "Kota Administrasi Jakarta Timur",
+  "Kota Administrasi Jakarta Utara"
+ ],
  "Gorontalo": [
   "Boalemo",
   "Bone Bolango",
   "Gorontalo",
   "Gorontalo Utara",
   "Kota Gorontalo",
-  "Pahuwato",
   "Pohuwato"
  ],
  "Jambi": [
@@ -161,6 +160,7 @@
   "Wonosobo"
  ],
  "Jawa Timur": [
+  "",
   "Bangkalan",
   "Banyuwangi",
   "Blitar",
@@ -248,6 +248,7 @@
   "Sukamara"
  ],
  "Kalimantan Timur": [
+  "",
   "Berau",
   "Kota Balikpapan",
   "Kota Bontang",
@@ -276,6 +277,7 @@
   "Kota Pangkal Pinang"
  ],
  "Kepulauan Riau": [
+  "",
   "Bintan",
   "Karimun",
   "Kepulauan Anambas",
@@ -302,6 +304,7 @@
   "Way Kanan"
  ],
  "Maluku": [
+  "",
   "Buru",
   "Buru Selatan",
   "Kepulauan Aru",
@@ -315,6 +318,7 @@
   "Seram Bagian Timur"
  ],
  "Maluku Utara": [
+  "",
   "Halmahera Barat",
   "Halmahera Selatan",
   "Halmahera Tengah",
@@ -336,8 +340,7 @@
   "Lombok Timur",
   "Lombok Utara",
   "Sumbawa",
-  "Sumbawa Barat",
-  "Sumbawa/Sumbawa Barat"
+  "Sumbawa Barat"
  ],
  "Nusa Tenggara Timur": [
   "Alor",
@@ -440,6 +443,7 @@
   "Polewali Mandar"
  ],
  "Sulawesi Selatan": [
+  "",
   "Bantaeng",
   "Barru",
   "Bone",
@@ -450,12 +454,12 @@
   "Kepulauan Selayar",
   "Kota Makassar",
   "Kota Palopo",
-  "Kota Pare Pare",
+  "Kota Parepare",
   "Luwu",
   "Luwu Timur",
   "Luwu Utara",
   "Maros",
-  "Pangkajene Kepulauan",
+  "Pangkajene Dan Kepulauan",
   "Pinrang",
   "Sidenreng Rappang",
   "Sinjai",
@@ -478,7 +482,7 @@
   "Poso",
   "Sigi",
   "Tojo Una Una",
-  "Toli Toli"
+  "Toli-Toli"
  ],
  "Sulawesi Tenggara": [
   "Bombana",
@@ -500,12 +504,13 @@
   "Wakatobi"
  ],
  "Sulawesi Utara": [
+  "",
   "Bolaang Mongondow",
   "Bolaang Mongondow Selatan",
   "Bolaang Mongondow Timur",
   "Bolaang Mongondow Utara",
+  "Kep. Siau Tagulandang Biaro",
   "Kepulauan Sangihe",
-  "Kepulauan Siau Tagulandang Biaro",
   "Kepulauan Talaud",
   "Kota Bitung",
   "Kota Kotamobagu",
@@ -513,11 +518,11 @@
   "Kota Tomohon",
   "Minahasa",
   "Minahasa Selatan",
-  "Minahasa Selatan/Bolaang Mongondwo Timur",
   "Minahasa Tenggara",
   "Minahasa Utara"
  ],
  "Sumatera Barat": [
+  "",
   "Agam",
   "Dharmasraya",
   "Kepulauan Mentawai",
@@ -558,6 +563,7 @@
   "Penukal Abab Lematang Ilir"
  ],
  "Sumatera Utara": [
+  "",
   "Asahan",
   "Batu Bara",
   "Dairi",
@@ -567,10 +573,10 @@
   "Kota Binjai",
   "Kota Gunungsitoli",
   "Kota Medan",
-  "Kota Padang Sidempuan",
+  "Kota Padangsidimpuan",
   "Kota Pematangsiantar",
   "Kota Sibolga",
-  "Kota Tanjung Balai",
+  "Kota Tanjungbalai",
   "Kota Tebing Tinggi",
   "Labuhanbatu",
   "Labuhanbatu Selatan",
