@@ -925,10 +925,14 @@ pub async fn me(Extension(user): Extension<DbUser>) -> Json<UserOut> {
 }
 
 // ===================== PEMAKAIAN KREDIT =====================
-// Aturan:
+// Set `true` untuk mengaktifkan kembali sistem kredit/berbayar.
+const PAID_FEATURES_ENABLED: bool = false;
+
+// Aturan (saat PAID_FEATURES_ENABLED = true):
 //  - Membuka provinsi / kabupaten / desa : cukup punya kredit > 0 (TIDAK dipotong).
 //  - Ekspor PNG / PDF                    : kredit dipotong saat ekspor (lihat `cek_ekspor`).
 //  - Admin                               : tidak dicek dan tidak dipotong.
+#[allow(dead_code)]
 fn cost_per_export() -> i32 {
     env::var("CREDIT_PER_EXPORT")
         .or_else(|_| env::var("CREDIT_PER_MAP")) // kompatibel dengan .env lama
@@ -938,6 +942,7 @@ fn cost_per_export() -> i32 {
         .unwrap_or(1)
 }
 
+#[allow(dead_code)]
 fn kredit_habis() -> ApiError {
     ApiError(
         StatusCode::PAYMENT_REQUIRED,
@@ -948,7 +953,7 @@ fn kredit_habis() -> ApiError {
 /// Gerbang akses: lolos jika admin atau kredit > 0. Tidak memotong kredit.
 /// `user.kredit` selalu segar karena dibaca ulang dari DB oleh `require_auth` di setiap request.
 fn cek_punya_kredit(user: &DbUser) -> Result<(), ApiError> {
-    if user.role == "admin" || user.kredit > 0 {
+    if !PAID_FEATURES_ENABLED || user.role == "admin" || user.kredit > 0 {
         Ok(())
     } else {
         Err(kredit_habis())
@@ -1051,6 +1056,9 @@ pub async fn cek_ekspor(
     Extension(user): Extension<DbUser>,
     Json(req): Json<EksporReq>,
 ) -> Result<Json<Value>, ApiError> {
+    if !PAID_FEATURES_ENABLED {
+        return Ok(Json(json!({ "ok": true, "kredit": user.kredit })));
+    }
     if user.role == "admin" {
         return Ok(Json(json!({ "ok": true, "kredit": null })));
     }

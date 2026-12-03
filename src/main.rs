@@ -16,8 +16,12 @@ use tower_http::cors::{Any, CorsLayer};
 
 mod auth;
 mod desa_gee;
+#[allow(dead_code)]
 mod gee;
 mod ratelimit;
+
+/// Ubah menjadi `true` untuk mengaktifkan kembali endpoint `/api/gee-tiles`.
+const GEE_TILES_ENABLED: bool = false;
 
 // ===================== DATA DESA DARI BIG (tanpa database) =====================
 // Batas desa/kelurahan tidak lagi disimpan di Aiven. Data diambil langsung dari layanan resmi BIG
@@ -292,7 +296,7 @@ async fn main() {
         .route("/api/get-wilayah", get(get_wilayah_handler))
         .route("/api/auth/google", post(auth::google_login))
         .route("/api/auth/reset", post(auth::reset_password));
-    let protected = Router::new()
+    let mut protected = Router::new()
         .route("/api/me", get(auth::me))
         .route("/api/get-desa", get(get_desa_handler))
         .route("/api/ekspor", post(auth::cek_ekspor))
@@ -300,10 +304,15 @@ async fn main() {
             "/api/osm-cache",
             get(osm_cache_get_handler).post(osm_cache_post_handler),
         )
-        .route("/api/gee-tiles", post(gee::gee_tiles))
         // ---- Admin (dicek lagi di dalam handler) ----
         .route("/api/admin/users", get(auth::admin_users_search))
-        .route("/api/admin/kredit", post(auth::admin_add_kredit))
+        .route("/api/admin/kredit", post(auth::admin_add_kredit));
+
+    if GEE_TILES_ENABLED {
+        protected = protected.route("/api/gee-tiles", post(gee::gee_tiles));
+    }
+
+    let protected = protected
         .route_layer(middleware::from_fn_with_state(pool.clone(), auth::require_auth));
 
     let app = Router::new()
