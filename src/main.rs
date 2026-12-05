@@ -20,8 +20,8 @@ mod desa_gee;
 mod gee;
 mod ratelimit;
 
-/// Ubah menjadi `true` untuk mengaktifkan kembali endpoint `/api/gee-tiles`.
-const GEE_TILES_ENABLED: bool = false;
+/// Ubah menjadi `false` untuk menonaktifkan endpoint `/api/gee-tiles`.
+const GEE_TILES_ENABLED: bool = true;
 
 // ===================== DATA DESA DARI BIG (tanpa database) =====================
 // Batas desa/kelurahan tidak lagi disimpan di Aiven. Data diambil langsung dari layanan resmi BIG
